@@ -38,4 +38,6 @@ La web está preparada para Vercel. Define allí estas variables de entorno (tam
 - `SMTP_HOST`, `SMTP_PORT`: servidor de correo saliente. El puerto es 465 o 587.
 - `SMTP_USER`, `SMTP_PASS`: buzón que envía y su contraseña de aplicación.
 
+`vercel.json` pide a los buscadores que no muestren las direcciones `.vercel.app`, que se usan para pruebas. No afecta al dominio definitivo.
+
 Sin ellas, el formulario responde que no está disponible y muestra el correo de contacto. Nunca subas la contraseña al repositorio.
