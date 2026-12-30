@@ -1,5 +1,10 @@
 /** Dibuja la planta isométrica como SVG. Unidades de la escena: x hacia la derecha, y hacia la izquierda, z hacia arriba. */
-const P = (x: number, y: number, z = 0) => [+((x - y) * 26).toFixed(1), +((x + y) * 15 - z * 30).toFixed(1)] as const;
+let caj = [0, 0, 0, 0];
+const P = (x: number, y: number, z = 0) => {
+  const p = [+((x - y) * 26).toFixed(1), +((x + y) * 15 - z * 30).toFixed(1)] as const;
+  caj = [Math.min(caj[0], p[0]), Math.min(caj[1], p[1]), Math.max(caj[2], p[0]), Math.max(caj[3], p[1])];
+  return p;
+};
 type V = [number, number, number];
 const poly = (pts: V[], fill: string, extra = '') => `<path d="M${pts.map((p) => P(...p).join(' ')).join('L')}Z" fill="${fill}" ${extra}/>`;
 const linea = (pts: V[], stroke: string, w = 2, extra = '') => `<path d="M${pts.map((p) => P(...p).join(' ')).join('L')}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
@@ -37,13 +42,40 @@ const persona = (x: number, y: number, o: { casco?: boolean; marco?: boolean } =
   <path d="M-7-22H7L6 0H1L0-14-1 0H-6Z" fill="#14213d"/><path d="M-9-42Q0-47 9-42L11-22 7-20H-7L-11-22Z" fill="#f0541b"/>
   <path d="M3-44Q7-44 9-42L11-22 7-20H4Z" fill="#c23d0d"/><path d="M-10-31H10.500V-28H-10.500Z" fill="#fff3c9"/>
   <circle cy="-50" r="6.5" fill="#b98058"/>${casco ? '<path d="M-9-51a9 9 0 0 1 18 0Z" fill="#ffffff"/><path d="M3-59.500a9 9 0 0 1 6 8.500H4Z" fill="#c3cee6"/>' : '<path d="M-7-51a7 7 0 0 1 14 0L4-54Z" fill="#2a1b14"/>'}
-  ${marco ? `<g fill="none" stroke="${c}" stroke-width="2.5"><path d="M-20-58V-68H-10M10-68H20V-58M20-4V6H10M-10 6H-20V-4"/></g><g transform="translate(20 -68)"><rect width="17" height="17" x="-8" y="-8" fill="${casco ? '#0b1f4d' : '#f5a623'}"/>${casco ? '<path d="M-4 0L-1 3.5 5-3.5" fill="none" stroke="#fff" stroke-width="2.5"/>' : '<path d="M.5-5V1.500M.5 4V5.5" fill="none" stroke="#fff" stroke-width="2.5"/>'}</g>` : ''}</g>`;
+  ${marco ? `<g class="marca-ia"><g fill="none" stroke="${c}" stroke-width="2.5"><path d="M-20-58V-68H-10M10-68H20V-58M20-4V6H10M-10 6H-20V-4"/></g><g transform="translate(20 -68)"><rect width="17" height="17" x="-8" y="-8" fill="${casco ? '#0b1f4d' : '#f5a623'}"/>${casco ? '<path d="M-4 0L-1 3.5 5-3.5" fill="none" stroke="#fff" stroke-width="2.5"/>' : '<path d="M.5-5V1.500M.5 4V5.5" fill="none" stroke="#fff" stroke-width="2.5"/>'}</g></g>` : ''}</g>`;
 };
 
 const bocina = (x: number, y: number, z: number, dir: 1 | -1) => {
   const [cx, cy] = P(x, y, z);
   return `<g transform="translate(${cx} ${cy}) scale(${dir} 1)"><path d="M0-4L20-13V15L0 5Z" fill="#ffffff"/><path d="M0 0L20 1V15L0 5Z" fill="#c3cee6"/><ellipse cx="20" cy="1" rx="5" ry="14" fill="#14213d"/><g class="onda" fill="none" stroke="#f5a623" stroke-width="3" stroke-linecap="round"><path d="M32-10Q38 1 32 12"/><path d="M40-16Q49 1 40 18"/></g></g>`;
 };
+
+const gabinete = (x: number, y: number, i: number) => {
+  const c = y + 1.41; let t = caja(x, y, 0, 1.5, 1.4, 3.4, T.oscuro);
+  for (let k = 0; k < 6; k++) {
+    const z = .5 + k * .46;
+    t += poly([[x + .15, c, z], [x + 1.35, c, z], [x + 1.35, c, z + .28], [x + .15, c, z + .28]], '#5f95f0');
+    t += poly([[x + .95, c + .01, z + .08], [x + 1.22, c + .01, z + .08], [x + 1.22, c + .01, z + .2], [x + .95, c + .01, z + .2]], (k + i) % 3 ? '#d5e3fb' : '#f5a623');
+  }
+  return t;
+};
+
+/** Objetos sueltos para el catálogo: cada uno sobre su propia base. */
+const base = (w: number, d: number) => caja(0, 0, -.35, w, d, .35, T.piso);
+const dibujos: Record<string, () => string> = {
+  epp: () => base(4.4, 4.4) + poly([[.5, .5, 0], [3.9, .5, 0], [3.9, 3.9, 0], [.5, 3.9, 0]], '#f5a623', 'opacity=".28"') + persona(1.5, 2.6, { marco: true }) + persona(3.2, 1.7, { marco: true, casco: false }),
+  acceso: () => base(4.6, 4.6) + sombra(1.6, 1, 2.4, .5, .5) + caja(1.6, 1, 0, 2.4, .5, 1.3, T.metal) + caja(.7, .6, 0, .6, .6, 1.9, T.oscuro) + poly([[.8, 1.21, 1.1], [1.2, 1.21, 1.1], [1.2, 1.21, 1.7], [.8, 1.21, 1.7]], '#f5a623') + linea([[2.8, 1.5, 1], [2.8, 2.9, 1]], '#f5a623', 5) + persona(1.2, 2.5) + sombra(1.6, 3.4, 2.4, .5, .5) + caja(1.6, 3.4, 0, 2.4, .5, 1.3, T.metal),
+  sala: () => base(6, 4.6) + caja(0, 0, 0, .25, 4.6, 3, T.muro) + caja(.25, 0, 0, 5.75, .25, 3, T.muro) + poly([[1.4, .27, .9], [4.8, .27, .9], [4.8, .27, 2.6], [1.4, .27, 2.6]], '#071536') + poly([[1.6, .28, 1.1], [3, .28, 1.1], [3, .28, 2.4], [1.6, .28, 2.4]], '#2f6fe4') + [.4, .8, .6, 1.1].map((h, i) => poly([[3.3 + i * .34, .28, 1.1], [3.54 + i * .34, .28, 1.1], [3.54 + i * .34, .28, 1.1 + h], [3.3 + i * .34, .28, 1.1 + h]], i === 3 ? '#f5a623' : '#ffffff')).join('') + [1.8, 3.4].map((x) => caja(x, 1.2, 0, .7, .6, .8, T.azul)).join('') + sombra(1.4, 2, 3.4, 1.2, .5) + caja(1.4, 2, .7, 3.4, 1.2, .2, T.madera) + [1.8, 3.4].map((x) => caja(x, 3.5, 0, .7, .6, .8, T.azul)).join(''),
+  redes: () => base(5, 3) + linea([[1.4, 2.1, 0], [1.4, 2.6, 0], [4.6, 2.6, 0]], '#0b1f4d', 5) + linea([[1.4, 2.1, 0], [1.4, 2.6, 0], [4.6, 2.6, 0]], '#ffc45c', 2.5, 'stroke-dasharray="10 14"') + sombra(.7, .5, 3.4, 1.4, .8) + gabinete(.7, .5, 0) + gabinete(2.4, .5, 1),
+  perifoneo: () => base(3, 3) + caja(1, 1, 0, 1, 1, .35, T.metal) + caja(1.35, 1.35, .35, .3, .3, 3.6, T.metal) + bocina(1.5, 1.5, 3.7, 1) + bocina(1.5, 1.5, 3.3, -1),
+  camara: () => base(4, 3.4) + poly([[2.3, 1.3, 2.9], [3.8, .7, 0], [3.8, 3, 0], [2, 3, 0]], '#f5a623', 'opacity=".25"') + caja(.6, 1.1, 0, .9, .9, .3, T.metal) + caja(.9, 1.4, .3, .3, .3, 2.6, T.metal) + caja(.5, 1, 2.8, 2, 1.1, .9, T.muro) + poly([[2.51, 1.2, 2.95], [2.51, 1.9, 2.95], [2.51, 1.9, 3.55], [2.51, 1.2, 3.55]], '#071536'),
+};
+export const objetos = Object.keys(dibujos);
+export function objeto(tipo: string): { vista: string; dentro: string } {
+  caj = [0, 0, 0, 0]; const dentro = dibujos[tipo](); const [x0, y0, x1, y1] = caj; const m = 14;
+  const alto = tipo === 'epp' ? 46 : 0, lado = tipo === 'perifoneo' ? 8 : 0;
+  return { vista: [x0 - m - lado, y0 - m - alto, x1 - x0 + 2 * (m + lado), y1 - y0 + 2 * m + alto].map(Math.round).join(' '), dentro };
+}
 
 export function escena(): string {
   const s: string[] = [];
@@ -68,14 +100,7 @@ export function escena(): string {
   red.forEach((r) => s.push(linea(r, '#0b1f4d', 5), linea(r, '#ffc45c', 2.5, 'class="dato" stroke-dasharray="10 14"')));
   // Gabinetes de red
   s.push(sombra(9.8, .8, 4.9, 1.4, 1.2));
-  [0, 1, 2].forEach((i) => {
-    const x = 9.8 + i * 1.7; s.push(caja(x, .8, 0, 1.5, 1.4, 3.4, T.oscuro));
-    for (let k = 0; k < 6; k++) {
-      const z = .5 + k * .46;
-      s.push(poly([[x + .15, 2.21, z], [x + 1.35, 2.21, z], [x + 1.35, 2.21, z + .28], [x + .15, 2.21, z + .28]], '#5f95f0'));
-      s.push(poly([[x + .95, 2.22, z + .08], [x + 1.22, 2.22, z + .08], [x + 1.22, 2.22, z + .2], [x + .95, 2.22, z + .2]], (k + i) % 3 ? '#d5e3fb' : '#f5a623'));
-    }
-  });
+  [0, 1, 2].forEach((i) => s.push(gabinete(9.8 + i * 1.7, .8, i)));
   // Torre de perifoneo
   s.push(caja(17.4, 1.2, 0, 1.2, 1.2, .4, T.metal), caja(17.85, 1.65, .4, .3, .3, 7.2, T.metal));
   s.push(bocina(18, 1.8, 7, 1), bocina(18, 1.8, 6.6, -1));
@@ -103,6 +128,13 @@ export function escena(): string {
 }
 
 export const vistas: Record<string, string> = {
+  // Encuadres 3:2 del escenario por etapas
+  'plano-epp': '-90 100 420 280',
+  'plano-acceso': '0 290 270 180',
+  'plano-sala': '-130 -70 330 220',
+  'plano-redes': '150 40 345 230',
+  'plano-perifoneo': '290 10 270 180',
+  'plano-camara': '-100 75 240 160',
   todo: '-440 -140 990 710',
   sala: '-110 -60 270 203',
   epp: '-40 205 230 172',

@@ -4,11 +4,12 @@ import '../styles/global.css';
 import fuente from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import { menu, sitio } from '../data/sitio';
 import { pilares } from '../data/pilares';
+import { soluciones, ruta } from '../data/soluciones';
 import Logo from '../components/Logo.astro';
 interface Props { titulo: string; descripcion: string }
 const { titulo, descripcion } = Astro.props;
-const ruta = Astro.url.pathname;
-const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 'page' : undefined;
+const aqui = Astro.url.pathname;
+const activo = (h: string) => (h === '/' ? aqui === '/' : aqui.startsWith(h)) ? 'page' : undefined;
 ---
 <!doctype html>
 <html lang="es">
@@ -35,7 +36,7 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
           {menu.map((m) => (
             <li class:list={{ grupo: m.pilares }}>
               <a href={m.href} aria-current={activo(m.href)}>{m.texto}</a>
-              {m.pilares && <ul>{pilares.map((p) => <li><a href={`/soluciones/${p.id}/`}>{p.nombre}</a></li>)}</ul>}
+              {m.pilares && <ul>{pilares.map((p) => <li><a href={`/soluciones/${p.id}/`}>{p.nombre}</a><ul>{soluciones.filter((s) => s.pilar === p.id).map((s) => <li><a href={ruta(s)}>{s.nombre}</a></li>)}</ul></li>)}</ul>}
             </li>
           ))}
         </ul>

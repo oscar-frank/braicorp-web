@@ -1,23 +1,19 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Arte from '../../components/Arte.astro';
-import Recorrido from '../../components/Recorrido.astro';
-import Cierre from '../../components/Cierre.astro';
-import { pilares } from '../../data/pilares';
-import { soluciones } from '../../data/soluciones';
+import Base from '../../../layouts/Base.astro';
+import Arte from '../../../components/Arte.astro';
+import Cierre from '../../../components/Cierre.astro';
+import Vitrina from '../../../components/Vitrina.astro';
+import { pilares } from '../../../data/pilares';
 export const getStaticPaths = () => pilares.map((p) => ({ params: { pilar: p.id }, props: { p } }));
 const { p } = Astro.props;
-const propias = soluciones.filter((s) => s.pilar === p.id);
 ---
 <Base titulo={`${p.nombre} | Braicorp`} descripcion={p.resumen}>
   <section class="cabecera con-arte"><div class="ancho dos"><div><h1>{p.titulo}</h1><p>{p.intro}</p><a class="boton" href={`/contacto/#${p.id}`} data-tema={p.id}>Conversar sobre un proyecto</a></div><div class="marco">{p.foto ? <img class="foto" src={`/img/${p.foto[0]}.webp`} alt={p.foto[1]} /> : <Arte tipo={p.arte} />}</div></div></section>
+  <section class="banda cielo"><div class="ancho"><h2>Soluciones que puedes ver por dentro</h2><Vitrina solo={p.id} /></div></section>
   <section class="banda"><div class="ancho"><h2>Qué hacemos</h2>
     {p.grupos.map((g) => g.titulo
       ? <div class="grupo-servicios"><div><h3>{g.titulo}</h3>{g.nota && <p>Marcas con las que trabajamos: {g.nota}</p>}</div><dl>{g.items.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div>
       : <dl class="capacidades">{g.items.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>)}
-  </div></section>
-  <section class:list={['banda', p.id === 'hardware-ia' ? 'marino' : 'cielo']}><div class="ancho"><h2>Cómo se aplica</h2>
-    {p.id === 'hardware-ia' ? <Recorrido id="pilar" /> : <ul class="aplicaciones">{propias.map((s) => <li><Arte tipo={s.arte} /><div><h3>{s.nombre}</h3><dl><dt>En campo</dt><dd>{s.campo}</dd><dt>En el sistema</dt><dd>{s.sistema}</dd><dt>En la decisión</dt><dd>{s.decision}</dd></dl></div></li>)}</ul>}
   </div></section>
   <Cierre />
 </Base>

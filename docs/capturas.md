@@ -2,9 +2,9 @@
 
 Todas las páginas en computadora y en celular, al 30 de diciembre de 2026.
 
-La versión anterior, hecha con las skills de Emil Kowalski, queda guardada en el [commit bfb510b](https://github.com/oscar-frank/braicorp-web/tree/bfb510b) y sus [capturas](https://github.com/oscar-frank/braicorp-web/blob/bfb510b/docs/capturas.md).
+Versiones anteriores: [con las skills de Emil Kowalski](https://github.com/oscar-frank/braicorp-web/blob/bfb510b/docs/capturas.md) y [con Taste Skill](https://github.com/oscar-frank/braicorp-web/blob/8f5f875/docs/capturas.md).
 
-[Inicio](#inicio) · [Soluciones](#soluciones) · [Software y plataformas](#software-y-plataformas) · [Hardware + IA](#hardware--ia) · [Infraestructura y comunicaciones](#infraestructura-y-comunicaciones) · [Proyectos](#proyectos) · [Lab](#lab) · [Nosotros](#nosotros) · [Contacto](#contacto)
+[Inicio](#inicio) · [Soluciones](#soluciones) · [Software y plataformas](#software-y-plataformas) · [Hardware + IA](#hardware--ia) · [Infraestructura y comunicaciones](#infraestructura-y-comunicaciones) · [Ficha de una solución](#ficha-de-una-solución) · [Proyectos](#proyectos) · [Lab](#lab) · [Nosotros](#nosotros) · [Contacto](#contacto)
 
 ## Inicio
 
@@ -25,6 +25,10 @@ La versión anterior, hecha con las skills de Emil Kowalski, queda guardada en e
 ## Infraestructura y comunicaciones
 
 <img src="capturas/infraestructura.webp" width="70%" alt="Infraestructura y comunicaciones en computadora" align="top"> <img src="capturas/infraestructura-movil.webp" width="24%" alt="Infraestructura y comunicaciones en celular" align="top">
+
+## Ficha de una solución
+
+<img src="capturas/ficha.webp" width="70%" alt="Ficha de una solución en computadora" align="top"> <img src="capturas/ficha-movil.webp" width="24%" alt="Ficha de una solución en celular" align="top">
 
 ## Proyectos
 

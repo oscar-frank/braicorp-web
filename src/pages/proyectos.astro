@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Vitrina from '../components/Vitrina.astro';
+import Sectores from '../components/Sectores.astro';
 import Clientes from '../components/Clientes.astro';
 import Cierre from '../components/Cierre.astro';
 ---
 <Base titulo="Proyectos | Braicorp" descripcion="Software, IA con hardware e infraestructura: los tipos de proyecto que desarrolla Braicorp.">
   <section class="cabecera"><div class="ancho"><h1>Qué construimos</h1><p>Software, equipos inteligentes e infraestructura para la industria, las empresas y el sector público.</p></div></section>
-  <section class="banda"><div class="ancho"><h2 class="solo-lector">Tipos de proyecto</h2><Vitrina detalle /></div></section>
-  <section class="banda cielo"><div class="ancho dos"><div><h2>En planta, en oficina y en altura</h2><p class="entrada">Cada servicio tiene un jefe y un supervisor de proyecto, coordinación diaria con el cliente y un informe técnico al cierre.</p></div><div class="marco"><img class="foto" src="/img/equipo-planta.webp" alt="Dos técnicos de Braicorp instalan canalizaciones en una planta industrial" loading="lazy" /></div></div></section>
-  <section class="banda"><div class="ancho"><h2>Han confiado en nosotros</h2><Clientes /></div></section>
+  <section class="banda"><div class="ancho"><h2 class="solo-lector">Tipos de proyecto</h2><Vitrina /></div></section>
+  <section class="banda cielo"><div class="ancho"><h2>Tecnología para el lugar donde trabajas</h2><Sectores id="proyectos" /></div></section>
+  <section class="banda"><div class="ancho dos"><div><h2>En planta, en oficina y en altura</h2><p class="entrada">Cada servicio tiene un jefe y un supervisor de proyecto, coordinación diaria con el cliente y un informe técnico al cierre.</p></div><div class="marco"><img class="foto" src="/img/equipo-altura.webp" alt="Técnico de Braicorp con arnés instala equipos en altura" loading="lazy" /></div></div></section>
+  <section class="banda cielo"><div class="ancho"><h2>Han confiado en nosotros</h2><Clientes /></div></section>
   <Cierre />
 </Base>

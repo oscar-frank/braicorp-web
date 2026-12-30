@@ -1,8 +1,14 @@
 ---
-import { escena, vistas } from './planta';
-import { pantallas } from './pantallas';
-interface Props { tipo?: string; alt?: string }
-const { tipo = 'todo', alt = '' } = Astro.props;
-const planta = tipo in vistas;
+import { escena, vistas, objeto, objetos } from './planta';
+import { pantallas, suelta } from './pantallas';
+/** `suelto` dibuja solo el objeto, sin la planta alrededor. */
+interface Props { tipo?: string; alt?: string; suelto?: boolean }
+const { tipo = 'todo', alt = '', suelto = false } = Astro.props;
+const base = tipo.replace('plano-', '');
+let vista = '0 0 240 180', dentro = pantallas[base];
+if (suelto && objetos.includes(tipo)) ({ vista, dentro } = objeto(tipo));
+else if (suelto) { vista = '26 26 218 156'; dentro = suelta(tipo); }
+else if (tipo in vistas) { vista = vistas[tipo]; dentro = escena(); }
+else if (tipo !== base) vista = '0 0 240 160';
 ---
-<svg class="arte" viewBox={planta ? vistas[tipo] : '0 0 240 180'} preserveAspectRatio={tipo === 'todo' ? 'xMidYMid meet' : 'xMidYMid slice'} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'} set:html={planta ? escena() : pantallas[tipo]} />
+<svg class="arte" viewBox={vista} preserveAspectRatio={tipo === 'todo' || suelto ? 'xMidYMid meet' : 'xMidYMid slice'} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'} set:html={dentro} />

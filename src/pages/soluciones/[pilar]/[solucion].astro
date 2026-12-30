@@ -1,0 +1,22 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Arte from '../../../components/Arte.astro';
+import Cierre from '../../../components/Cierre.astro';
+import Proceso from '../../../components/Proceso.astro';
+import { pilares } from '../../../data/pilares';
+import { soluciones, ruta } from '../../../data/soluciones';
+export const getStaticPaths = () => soluciones.map((s) => ({ params: { pilar: s.pilar, solucion: s.id }, props: { s } }));
+const { s } = Astro.props;
+const p = pilares.find((x) => x.id === s.pilar)!;
+---
+<Base titulo={`${s.nombre} | Braicorp`} descripcion={s.resumen}>
+  <section class="cabecera producto"><div class="ancho dos">
+    <div><nav class="migas" aria-label="Ubicación"><a href="/soluciones/">Soluciones</a><a href={`/soluciones/${p.id}/`}>{p.nombre}</a></nav>
+      <h1>{s.nombre}</h1><p>{s.resumen}</p><a class="boton" href={`/contacto/#${p.id}`} data-tema={p.id}>Conversar sobre un proyecto</a></div>
+    <div class="pieza"><Arte tipo={s.arte} suelto /></div>
+  </div></section>
+  <section class="banda cielo"><div class="ancho"><h2>Cómo funciona</h2><Proceso ids={[s.id]} id="ficha" /></div></section>
+  <section class="banda"><div class="ancho"><h2>Qué puede incluir</h2><dl class="capacidades">{s.incluye.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>{s.marcas && <p class="marcas">Marcas con las que trabajamos: {s.marcas}.</p>}</div></section>
+  <section class="banda cielo"><div class="ancho combina"><h2>Se combina con</h2><ul>{s.conecta.map(([i, para]) => { const o = soluciones.find((x) => x.id === i)!; return <li><a class="ficha" href={ruta(o)}><span class="pieza"><Arte tipo={o.arte} suelto /></span><span><strong>{o.nombre}</strong><span>{para}</span></span></a></li>; })}</ul></div></section>
+  <Cierre />
+</Base>

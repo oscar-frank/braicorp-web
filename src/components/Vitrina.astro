@@ -1,27 +1,29 @@
 ---
 import Arte from './Arte.astro';
 import { pilares } from '../data/pilares';
-import { soluciones } from '../data/soluciones';
-/** `detalle` muestra tarjetas grandes; sin él, un índice compacto que se abre fila por fila. */
-interface Props { detalle?: boolean; titulo?: string }
-const { detalle = false, titulo } = Astro.props;
-const nombre = (id: string) => pilares.find((p) => p.id === id)!.filtro;
+import { soluciones, ruta } from '../data/soluciones';
+/** Catálogo por pilar: tres columnas de igual peso, con filtro. `solo` muestra un único pilar sin filtro. */
+interface Props { titulo?: string; solo?: string }
+const { titulo, solo } = Astro.props;
+const grupos = pilares.filter((p) => !solo || p.id === solo);
 ---
-<div class:list={['vitrina', !detalle && 'indice']} data-vitrina>
-  <div class="mando">
+<div class:list={['vitrina', solo && 'sola']} data-vitrina={solo ? undefined : ''}>
+  {!solo && <div class="mando">
     {titulo && <h2>{titulo}</h2>}
     <div class="filtros" role="group" aria-label="Filtrar soluciones">
       <button type="button" data-filtro="todo" aria-pressed="true">Todo</button>
       {pilares.map((p) => <button type="button" data-filtro={p.id} aria-pressed="false">{p.filtro}</button>)}
     </div>
     <p class="solo-lector" aria-live="polite" data-conteo></p>
+  </div>}
+  <div class="catalogo">
+    {grupos.map((p) => (
+      <section data-grupo={p.id} aria-label={p.nombre}>
+        {!solo && <h3><a href={`/soluciones/${p.id}/`}>{p.nombre}</a></h3>}
+        <ul>{soluciones.filter((s) => s.pilar === p.id).map((s) => (
+          <li data-pilar={s.pilar}><a class="ficha" href={ruta(s)}><span class="pieza"><Arte tipo={s.arte} suelto /></span><strong>{s.nombre}</strong><span>{s.resumen}</span></a></li>
+        ))}</ul>
+      </section>
+    ))}
   </div>
-  <ul class={detalle ? 'tarjetas' : 'filas'}>
-    {soluciones.map((s) => {
-      const pasos = <dl><dt>En campo</dt><dd>{s.campo}</dd><dt>En el sistema</dt><dd>{s.sistema}</dd><dt>En la decisión</dt><dd>{s.decision}</dd></dl>;
-      return <li data-pilar={s.pilar}>{detalle
-        ? <><Arte tipo={s.arte} /><div><p class="etiqueta">{nombre(s.pilar)}</p><h3>{s.nombre}</h3><p>{s.resumen}</p><details><summary>Cómo funciona</summary>{pasos}</details></div></>
-        : <details><summary><Arte tipo={s.arte} /><span><strong>{s.nombre}</strong><span>{s.resumen}</span></span></summary>{pasos}</details>}</li>;
-    })}
-  </ul>
 </div>

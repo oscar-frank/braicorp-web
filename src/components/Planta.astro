@@ -3,10 +3,16 @@ import Arte from './Arte.astro';
 import { pilares } from '../data/pilares';
 /** Lo que el software lee de cada zona de la misma planta. Datos de ejemplo. */
 const lecturas = [['Zona de carga', 'Falta casco', 'alerta'], ['Ingreso principal', 'Acceso habilitado', ''], ['Sala de reuniones', 'En uso', ''], ['Gabinetes de red', 'En línea', '']];
+/** Puntos sobre cada vista: pilar, nombre, enlace y posición en %. */
+const puntos: [string, string, string, number, number][] = [
+  ['hardware-ia', 'Control de EPP', '/soluciones/hardware-ia/epp/', 42, 30], ['hardware-ia', 'Alcoholímetro', '/soluciones/hardware-ia/alcoholimetro/', 56, 45],
+  ['infraestructura', 'Redes', '/soluciones/infraestructura/redes/', 32, 22], ['infraestructura', 'Perifoneo', '/soluciones/infraestructura/perifoneo/', 66, 21],
+];
 ---
 <div class="planta" data-planta data-vista="software">
   <div class="plano">
     <div class="lente"><Arte alt="La misma planta vista desde el pilar elegido: su software, sus equipos con IA o su infraestructura" /></div>
+    {puntos.map(([v, t, h, x, y]) => <a class="punto" data-en={v} href={h} style={`left:${x}%;top:${y}%`}>{t}</a>)}
     <div class="tablero"><p>Estado de la planta</p><dl>{lecturas.map(([a, b, e]) => <div class={e}><dt>{a}</dt><dd>{b}</dd></div>)}</dl><small>Datos de ejemplo</small></div>
   </div>
   <ul>
