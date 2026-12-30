@@ -1,5 +1,9 @@
 # Web de Braicorp
 
+[![Portada de la web de Braicorp](docs/portada.webp)](docs/capturas.md)
+
+**[Ver las capturas de todas las páginas](docs/capturas.md)**
+
 Sitio estático hecho con [Astro](https://astro.build).
 
 ```sh
