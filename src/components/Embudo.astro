@@ -1,0 +1,7 @@
+---
+/** Muchas ideas entran, pocas se validan y una se convierte. Los bloques son ilustrativos. */
+interface Props { textos?: string[] }
+const { textos = [] } = Astro.props;
+const etapas: [string, number][] = [['Explorar', 12], ['Validar', 4], ['Convertir', 1]];
+---
+<ol class="embudo">{etapas.map(([t, n], i) => <li><span class="bloques" aria-hidden="true">{Array.from({ length: n }, () => <i />)}</span><div><strong>{t}</strong>{textos[i] && <p>{textos[i]}</p>}</div></li>)}</ol>

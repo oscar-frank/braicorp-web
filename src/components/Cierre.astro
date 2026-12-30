@@ -1,1 +1,6 @@
-<section class="cierre"><div class="ancho"><h2>¿Tienes un reto tecnológico o una idea por validar? Diseñemos la solución.</h2><a class="boton oscuro" href="/contacto/">Conversar sobre un proyecto</a></div></section>
+---
+import { sitio } from '../data/sitio';
+const c = sitio.contactos[0];
+---
+<section class="cierre"><div class="ancho"><h2>¿Tienes un reto tecnológico o una idea por validar? Diseñemos la solución.</h2>
+  <div><a class="boton oscuro" href="/contacto/">Conversar sobre un proyecto</a><p>O llama a {c.nombre}: <a href={`tel:${c.telefono.replaceAll(' ', '')}`}>{c.telefono}</a></p></div></div></section>

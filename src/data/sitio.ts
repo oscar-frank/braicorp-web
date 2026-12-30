@@ -13,21 +13,17 @@ export const sitio = {
   ],
 };
 
-export const cifras = [
-  ['2016', 'año de fundación'],
-  ['300+', 'proyectos y servicios'],
-  ['20+', 'clientes públicos y privados'],
-  ['5,600+', 'puntos de red certificados'],
-];
+export const cifras = { desde: '2016', proyectos: '300', clientes: '20', puntos: '5,600' };
 
 export const clientes = {
+  /** Archivo en public/img/clientes, nombre, ancho y alto. */
   logos: [
-    ['securitas', 'Securitas'],
-    ['onpe', 'ONPE, Oficina Nacional de Procesos Electorales'],
-    ['contraloria', 'La Contraloría General de la República del Perú'],
-    ['san-martin-de-porres', 'Municipalidad de San Martín de Porres'],
-    ['industrias-del-envase', 'Industrias del Envase'],
-  ],
+    ['securitas', 'Securitas', 300, 153],
+    ['onpe', 'ONPE, Oficina Nacional de Procesos Electorales', 211, 105],
+    ['contraloria', 'La Contraloría General de la República del Perú', 318, 135],
+    ['san-martin-de-porres', 'Municipalidad de San Martín de Porres', 235, 236],
+    ['industrias-del-envase', 'Industrias del Envase', 185, 235],
+  ] as [string, string, number, number][],
   nombres: ['MINSUR', 'Kellyplastic', 'Talma', 'Bodytech', 'OAC', 'E-Business Distribution Perú', 'DEE Consultores', 'One Touch Solutions', 'JRC Ingeniería y Construcción'],
 };
 

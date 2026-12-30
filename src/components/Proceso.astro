@@ -1,0 +1,36 @@
+---
+import Arte from './Arte.astro';
+import { soluciones, ruta } from '../data/soluciones';
+/** Escenario que cuenta una solución en tres etapas. Con varias soluciones, muestra una pestaña por cada una. */
+interface Props { ids: string[]; id: string; enlace?: boolean }
+const { ids, id, enlace = false } = Astro.props;
+const casos = ids.map((i) => soluciones.find((s) => s.id === i)!);
+/** La lectura va sobre el foco; si no cabe, a su derecha o debajo. */
+const sitio = (f?: number[]) => {
+  if (!f) return 'right:33%;bottom:44%';
+  const [x, y, w, h] = f;
+  if (y + h > 85 && y < 18) return `left:${x + w + 2}%;top:58%`;
+  return (x > 45 ? `right:${100 - x - w}%` : `left:${x}%`) + (y > 18 ? `;bottom:${102 - y}%` : `;top:${y + h + 2}%`);
+};
+const varios = casos.length > 1;
+---
+<div class="proceso" data-pestanas={varios ? '' : undefined}>
+  {varios && <div class="filtros" role="tablist" aria-label="Ejemplos">{casos.map((s, i) => <button type="button" role="tab" id={`tab-${id}-${s.id}`} aria-controls={`caso-${id}-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : 0}>{s.nombre}</button>)}</div>}
+  {casos.map((s, i) => { const e = s.ejemplo; const f = e.foco; return (
+    <div class="caso" data-proceso data-paso="3" role={varios ? 'tabpanel' : undefined} id={`caso-${id}-${s.id}`} aria-labelledby={varios ? `tab-${id}-${s.id}` : undefined} hidden={i > 0}>
+      <div class="escenario">
+        <Arte tipo={`plano-${s.arte}`} />
+        {f && <span class="foco" style={`left:${f[0]}%;top:${f[1]}%;width:${f[2]}%;height:${f[3]}%`} />}
+        <p class="lectura" style={sitio(f)}>{e.lectura}</p>
+      </div>
+      <div class="detalle" data-ejemplo>
+        <p class="lugar">{e.lugar}</p>
+        <dl>{e.filas.map(([a, b, alerta]) => <div class:list={['leido', alerta && 'alerta']}><dt>{a}</dt><dd>{b}</dd></div>)}
+          <div><dt>{e.cambia[0]}</dt><dd data-cambia data-antes={e.cambia[1]} data-despues={e.cambia[2]} aria-live="polite">{e.cambia[1]}</dd></div></dl>
+        <button type="button" class="boton" data-accion={e.accion}>{e.accion}</button>
+        <small>Ilustración con datos de ejemplo</small>
+      </div>
+      <ol class="etapas">{[['En campo', s.campo], ['En el sistema', s.sistema], ['En la decisión', s.decision]].map(([t, d], n) => <li><button type="button" data-ir={n + 1}><strong>{t}</strong><span>{d}</span></button></li>)}</ol>
+      <div class="control"><button type="button" data-reproducir>Ver paso a paso</button>{enlace && <a href={ruta(s)}>Conocer esta solución</a>}</div>
+    </div>); })}
+</div>

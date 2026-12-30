@@ -1,0 +1,15 @@
+---
+import { sectores } from '../data/sectores';
+import { soluciones, ruta } from '../data/soluciones';
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<div class="sectores" data-pestanas>
+  <div class="elegir" role="tablist" aria-label="Tipo de organización">{sectores.map((s, i) => <button type="button" role="tab" id={`tab-${id}-${s.id}`} aria-controls={`caso-${id}-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : 0}>{s.nombre}</button>)}</div>
+  {sectores.map((s, i) => <div class="sector" role="tabpanel" id={`caso-${id}-${s.id}`} aria-labelledby={`tab-${id}-${s.id}`} hidden={i > 0}>
+    <img src={`/img/${s.foto[0]}.webp`} alt={s.foto[1]} loading="lazy" />
+    <div><p>{s.texto}</p>
+      <h3>Por dónde empezar</h3><ul>{s.soluciones.map((x) => { const v = soluciones.find((o) => o.id === x)!; return <li><a href={ruta(v)}>{v.nombre}</a></li>; })}</ul>
+      <h3>Han confiado en nosotros</h3><p class="quienes">{s.clientes.join(', ')}</p></div>
+  </div>)}
+</div>

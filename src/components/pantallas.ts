@@ -1,5 +1,6 @@
 /** Pantallas de software dibujadas en 240 × 180. */
-const ventana = (dentro: string) => `<rect width="240" height="180" fill="#5f95f0"/><path d="M36 38H240V180H48Z" fill="#0b1f4d" opacity=".35"/><rect x="28" y="28" width="230" height="170" rx="4" fill="#ffffff"/><path d="M28 32a4 4 0 0 1 4-4H258V44H28Z" fill="#071536"/><circle cx="38" cy="36" r="2.5" fill="#f5a623"/><rect x="46" y="34" width="46" height="4" fill="#7fb2ff"/>${dentro}`;
+const fondo = '<rect width="240" height="180" fill="#5f95f0"/><path d="M36 38H240V180H48Z" fill="#0b1f4d" opacity=".35"/>';
+const ventana = (dentro: string) => `${fondo}<rect x="28" y="28" width="230" height="170" rx="4" fill="#ffffff"/><path d="M28 32a4 4 0 0 1 4-4H258V44H28Z" fill="#071536"/><circle cx="38" cy="36" r="2.5" fill="#f5a623"/><rect x="46" y="34" width="46" height="4" fill="#7fb2ff"/>${dentro}`;
 const r = (x: number, y: number, w: number, h: number, f: string) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
 
 export const pantallas: Record<string, string> = {
@@ -16,3 +17,5 @@ export const pantallas: Record<string, string> = {
     '<path d="M76 84H116M156 84H176V130H196M156 84H196M96 84V140H116" fill="none" stroke="#a3b1cb" stroke-width="3"/>' +
     [[40, 70, '#0b1f4d'], [116, 70, '#5f95f0'], [196, 70, '#e4ecf9'], [116, 126, '#e4ecf9'], [196, 116, '#f5a623']].map(([x, y, f]) => `<rect x="${x}" y="${y}" width="42" height="28" rx="3" fill="${f}"/>` + r(+x + 7, +y + 8, 20, 4, f === '#e4ecf9' ? '#24427f' : '#ffffff') + r(+x + 7, +y + 16, 14, 4, f === '#e4ecf9' ? '#a3b1cb' : '#fff8')).join('')),
 };
+/** La misma ventana sin fondo, para el catálogo. */
+export const suelta = (tipo: string) => pantallas[tipo].replace(fondo, '');

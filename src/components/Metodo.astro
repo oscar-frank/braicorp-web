@@ -1,0 +1,20 @@
+---
+import Arte from './Arte.astro';
+/** La misma planta pasa del plano al sistema conectado y a la operación mientras se baja por la página. */
+const pasos = [
+  ['Entendemos el reto', 'Vemos la operación, hablamos con quienes la usan y definimos qué debe cambiar.', 'Del recorrido sale el plano del sitio.'],
+  ['Diseñamos el sistema', 'Decidimos qué resuelve el software, qué resuelve el hardware y cómo se comunican.', 'Cada equipo queda conectado con quien usa su información.'],
+  ['Implementamos y escalamos', 'Lo ponemos en marcha en el sitio y lo dejamos listo para sumar áreas y funciones.', 'La planta trabaja con el sistema completo.'],
+];
+const nodos: [string, number, number][] = [['Sala', 38, 27], ['Redes', 69, 30], ['Perifoneo', 86, 22], ['Cámara', 48, 40], ['Ingreso', 62, 66]];
+---
+<div class="metodo-guia" data-metodo data-paso="3">
+  <div class="fijo"><div class="lienzo">
+    <div class="capa boceto"><Arte /></div>
+    <div class="capa real"><Arte alt="La planta pasa del plano al sistema conectado y luego a la operación" /></div>
+    <svg class="enlaces" viewBox="0 0 100 72" aria-hidden="true">{nodos.map(([, x, y]) => <path d={`M50 6V${Math.min(14, y)}H${x}V${y * .72}`} />)}</svg>
+    <span class="nodo centro">Software</span>
+    {nodos.map(([t, x, y]) => <span class="nodo" style={`left:${x}%;top:${y}%`}>{t}</span>)}
+  </div></div>
+  <ol>{pasos.map(([t, d, r], i) => <li data-tramo={i + 1}><h3>{t}</h3><p>{d}</p><p class="logro">{r}</p></li>)}</ol>
+</div>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Embudo from '../components/Embudo.astro';
 import Cierre from '../components/Cierre.astro';
 const lineas = [
   ['Visión computacional', 'Qué más puede reconocer una cámara que ya está instalada, y con qué fiabilidad.'],
@@ -12,7 +13,7 @@ const lineas = [
   <section class="cabecera"><div class="ancho"><h1>Probamos antes de proponer</h1><p>El Lab es donde evaluamos herramientas nuevas, armamos prototipos y descubrimos rápido qué funciona fuera de la demo.</p></div></section>
   <section class="banda cielo"><div class="ancho dos">
     <div><h2>De la idea a la solución</h2><p class="entrada">Cada exploración termina con una respuesta clara: seguir, cambiar o descartar.</p></div>
-    <ol class="embudo"><li>Explorar <small>Elegimos una tecnología y una pregunta concreta.</small></li><li>Validar <small>Construimos lo mínimo para probarla en condiciones reales.</small></li><li>Convertir <small>Lo que funciona pasa a ser parte de una solución.</small></li></ol>
+    <Embudo textos={['Elegimos una tecnología y una pregunta concreta.', 'Construimos lo mínimo para probarla en condiciones reales.', 'Lo que funciona pasa a ser parte de una solución.']} />
   </div></section>
   <section class="banda"><div class="ancho"><h2>Qué exploramos</h2><dl class="capacidades">{lineas.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div></section>
   <Cierre />
