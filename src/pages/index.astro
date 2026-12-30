@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Arte from '../components/Arte.astro';
+import Vitrina from '../components/Vitrina.astro';
+import Recorrido from '../components/Recorrido.astro';
+import Cierre from '../components/Cierre.astro';
+import { pilares } from '../data/pilares';
+---
+<Base titulo="Braicorp | Ingeniería y desarrollo de ecosistemas tecnológicos" descripcion="Diseñamos, desarrollamos e integramos tecnología: desde plataformas de software e IA hasta la infraestructura física que las hace posibles.">
+  <section class="portada">
+    <div class="texto">
+      <h1>Diseñamos, desarrollamos e integramos tecnología</h1>
+      <p>Desde plataformas de software e IA hasta la infraestructura física que las hace posibles.</p>
+      <div class="acciones"><a class="boton" href="/proyectos/">Ver qué construimos</a><a class="boton linea" href="/contacto/">Conversar sobre un proyecto</a></div>
+    </div>
+    <div class="escena">
+      <Arte alt="Planta industrial con sala inteligente, gabinetes de red, torre de perifoneo, cámara que detecta el uso de casco e ingreso con alcoholímetro" />
+      <span style="left:34%;top:4%">Sala con IA</span>
+      <span style="left:63%;top:16%">Redes</span>
+      <span style="left:43.5%;top:29%">Analítica de video</span>
+      <span style="left:59.5%;top:57%">Alcoholímetro</span>
+    </div>
+  </section>
+
+  <section class="banda">
+    <div class="ancho">
+      <h2>Tres mundos tecnológicos, un mismo equipo</h2>
+      <ul class="pilares">
+        {pilares.map((p) => <li><a href={`/soluciones/${p.id}/`}><Arte tipo={p.arte} /><h3>{p.nombre}</h3><p>{p.resumen}</p><span class="mas">Ver soluciones</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="banda petroleo">
+    <div class="ancho">
+      <h2>Cómo conectamos los puntos</h2>
+      <ol class="pasos">
+        <li><h3>Entendemos el reto</h3><p>Vemos la operación, hablamos con quienes la usan y definimos qué debe cambiar.</p></li>
+        <li><h3>Diseñamos el sistema</h3><p>Decidimos qué resuelve el software, qué resuelve el hardware y cómo se comunican.</p></li>
+        <li><h3>Implementamos y escalamos</h3><p>Lo ponemos en marcha en el sitio y lo dejamos listo para sumar áreas y funciones.</p></li>
+      </ol>
+      <h2 class="segundo">De lo que pasa en campo a la decisión en pantalla</h2>
+      <Recorrido />
+    </div>
+  </section>
+
+  <section class="banda">
+    <div class="ancho"><h2>Lo que construimos</h2><Vitrina /></div>
+  </section>
+
+  <section class="banda concreto">
+    <div class="ancho dos">
+      <div><h2>Laboratorio Braicorp</h2><p class="entrada">Evaluamos tecnologías emergentes, las validamos rápido y convertimos las que funcionan en soluciones reales.</p><a class="boton oscuro" href="/lab/">Conocer el Lab</a></div>
+      <ol class="embudo"><li>Explorar</li><li>Validar</li><li>Convertir</li></ol>
+    </div>
+  </section>
+  <Cierre />
+</Base>

@@ -1,0 +1,55 @@
+import type { PilarId } from './pilares';
+
+export interface Solucion {
+  id: string; pilar: PilarId; arte: string; nombre: string; resumen: string;
+  /** Recorrido del dato: qué se capta, qué hace el sistema y qué se decide. */
+  campo: string; sistema: string; decision: string;
+}
+
+export const soluciones: Solucion[] = [
+  { id: 'epp', pilar: 'hardware-ia', arte: 'epp', nombre: 'Control de uso de EPP por video',
+    resumen: 'Las cámaras verifican casco y chaleco, y avisan cuando falta alguno.',
+    campo: 'Las cámaras observan la zona de trabajo.',
+    sistema: 'La IA reconoce a cada persona y comprueba si lleva casco y chaleco.',
+    decision: 'El supervisor recibe la alerta y puede activar un aviso por perifoneo.' },
+  { id: 'plataformas', pilar: 'software', arte: 'panel', nombre: 'Plataformas web especializadas',
+    resumen: 'Sistemas a medida para registrar, consultar y gestionar tu operación.',
+    campo: 'Cada área registra su información desde el navegador.',
+    sistema: 'La plataforma valida los datos y aplica las reglas del proceso.',
+    decision: 'Todos trabajan sobre la misma versión y ven qué está pendiente.' },
+  { id: 'seguridad', pilar: 'infraestructura', arte: 'camara', nombre: 'Seguridad electrónica',
+    resumen: 'Videovigilancia, accesos y alarmas que funcionan como un solo sistema.',
+    campo: 'Cámaras, lectores y sensores cubren los puntos críticos.',
+    sistema: 'Los eventos de todos los equipos llegan a una sola consola.',
+    decision: 'El personal ve qué ocurrió y dónde, y responde con contexto.' },
+  { id: 'alcoholimetro', pilar: 'hardware-ia', arte: 'acceso', nombre: 'Alcoholímetro para ingreso a planta',
+    resumen: 'La prueba se hace en el punto de acceso y el torniquete responde al resultado.',
+    campo: 'La persona se identifica y sopla en el equipo del ingreso.',
+    sistema: 'El sistema asocia el resultado con la persona y aplica la regla definida.',
+    decision: 'El acceso se habilita o se detiene, y el registro queda guardado.' },
+  { id: 'dashboards', pilar: 'software', arte: 'grafico', nombre: 'Integraciones API y dashboards',
+    resumen: 'Tus sistemas conectados y sus indicadores reunidos en una pantalla.',
+    campo: 'Los datos ya existen, repartidos en varios sistemas.',
+    sistema: 'Las integraciones los reúnen y los mantienen actualizados.',
+    decision: 'Un tablero muestra el estado de la operación y sus desvíos.' },
+  { id: 'perifoneo', pilar: 'infraestructura', arte: 'perifoneo', nombre: 'Perifoneo y comunicaciones',
+    resumen: 'Mensajes claros por zona, programados o activados por un evento.',
+    campo: 'Los altavoces cubren cada zona del sitio.',
+    sistema: 'La consola dirige el mensaje a las zonas que correspondan.',
+    decision: 'El aviso llega a quien debe oírlo, sin interrumpir al resto.' },
+  { id: 'salas', pilar: 'hardware-ia', arte: 'sala', nombre: 'Automatización de salas con IA',
+    resumen: 'La sala prepara pantalla, audio, luz y clima cuando empieza la reunión.',
+    campo: 'Los sensores detectan que la sala está en uso.',
+    sistema: 'El sistema elige la configuración adecuada para la reunión.',
+    decision: 'Pantalla, audio, luz y clima se ajustan, y se apagan al terminar.' },
+  { id: 'procesos', pilar: 'software', arte: 'flujo', nombre: 'Automatización de procesos',
+    resumen: 'Solicitudes, aprobaciones y avisos que avanzan solos.',
+    campo: 'Una solicitud entra por formulario, correo u otro sistema.',
+    sistema: 'El flujo la asigna, la valida y avisa a cada responsable.',
+    decision: 'Cada caso tiene un estado visible y un historial completo.' },
+  { id: 'redes', pilar: 'infraestructura', arte: 'redes', nombre: 'Redes e instalaciones',
+    resumen: 'Cableado, conectividad y montaje listos para crecer.',
+    campo: 'Relevamos el sitio, los equipos y los puntos de conexión.',
+    sistema: 'La red separa y protege el tráfico de cada servicio.',
+    decision: 'Se pueden sumar equipos y áreas sin rehacer la instalación.' },
+];

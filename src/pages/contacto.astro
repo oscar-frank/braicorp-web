@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { sitio } from '../data/sitio';
+import { pilares } from '../data/pilares';
+---
+<Base titulo="Contacto | Braicorp" descripcion="Cuéntanos tu reto tecnológico o la idea que quieres validar.">
+  <section class="contacto"><div class="ancho dos">
+    <div><h1>Conversemos sobre tu proyecto</h1><p>Cuéntanos el reto o la idea. No hace falta que sepas qué tecnología necesitas.</p>
+      <dl><dt>Correo</dt><dd>{sitio.correo ?? 'Por confirmar'}</dd><dt>Teléfono</dt><dd>{sitio.telefono ?? 'Por confirmar'}</dd><dt>Ubicaciones</dt><dd>{sitio.ubicacion ?? 'Por confirmar'}</dd></dl></div>
+    <form data-contacto data-destino={sitio.formulario ?? ''}>
+      <fieldset><legend>¿Qué necesitas?</legend>{pilares.map((p) => <label class="opcion"><input type="radio" name="necesidad" id={`necesidad-${p.id}`} value={p.necesidad} required /><span>{p.necesidad}</span></label>)}</fieldset>
+      <div class="par"><label for="nombre">Nombre<input id="nombre" name="nombre" autocomplete="name" required /></label><label for="empresa">Empresa (opcional)<input id="empresa" name="empresa" autocomplete="organization" /></label></div>
+      <label for="correo">Correo<input id="correo" name="correo" type="email" autocomplete="email" required /></label>
+      <label for="mensaje">Tu reto o idea<textarea id="mensaje" name="mensaje" rows="5" required></textarea></label>
+      <button class="boton" type="submit">Enviar mensaje</button>
+      <p class="estado" role="status" data-estado></p>
+    </form>
+  </div></section>
+</Base>

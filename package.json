@@ -1,0 +1,21 @@
+{
+  "name": "braicorp-web",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "vista-unica": "astro build && node scripts/vista-unica.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.2",
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

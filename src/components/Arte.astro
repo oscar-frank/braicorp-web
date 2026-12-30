@@ -1,0 +1,8 @@
+---
+import { escena, vistas } from './planta';
+import { pantallas } from './pantallas';
+interface Props { tipo?: string; alt?: string }
+const { tipo = 'todo', alt = '' } = Astro.props;
+const planta = tipo in vistas;
+---
+<svg class="arte" viewBox={planta ? vistas[tipo] : '0 0 240 180'} preserveAspectRatio={tipo === 'todo' ? 'xMidYMid meet' : 'xMidYMid slice'} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'} set:html={planta ? escena() : pantallas[tipo]} />

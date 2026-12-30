@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arte from '../../components/Arte.astro';
+import Cierre from '../../components/Cierre.astro';
+import { pilares } from '../../data/pilares';
+---
+<Base titulo="Soluciones | Braicorp" descripcion="Software y plataformas, hardware con IA e infraestructura y comunicaciones, integrados por un mismo equipo.">
+  <section class="cabecera"><div class="ancho"><h1>Software, hardware e infraestructura que trabajan juntos</h1><p>Puedes empezar por una sola capacidad o combinarlas en un mismo sistema.</p></div></section>
+  {pilares.map((p) => (
+    <section class="banda fila"><div class="ancho dos">
+      <div class="marco"><Arte tipo={p.arte} /></div>
+      <div><h2>{p.nombre}</h2><p class="entrada">{p.intro}</p><ul class="lista">{p.capacidades.map(([t]) => <li>{t}</li>)}</ul><a class="boton oscuro" href={`/soluciones/${p.id}/`} aria-label={`Ver ${p.nombre}`}>Ver detalle</a></div>
+    </div></section>
+  ))}
+  <Cierre />
+</Base>
