@@ -1,17 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
-import Arte from '../components/Arte.astro';
+import Cifras from '../components/Cifras.astro';
 import Cierre from '../components/Cierre.astro';
+const metodo = [
+  ['Levantamiento técnico', 'Visita al sitio, metrado, evaluación de condiciones y alcance.', 'Informe de levantamiento'],
+  ['Planificación y seguridad', 'Ingeniería de detalle, cronograma y documentación SSOMA.', 'Plan de trabajo, IPERC y PETS'],
+  ['Ejecución', 'Desarrollo e instalación con supervisión permanente y ATS diario en campo.', 'Avance y control de calidad'],
+  ['Pruebas y puesta en marcha', 'Configuración, certificación y pruebas de funcionamiento.', 'Protocolos de prueba'],
+  ['Cierre y entrega', 'Documentación final, capacitación y soporte posventa.', 'Informe técnico y planos'],
+];
 ---
-<Base titulo="Nosotros | Braicorp" descripcion="Braicorp es un socio tecnológico multidisciplinario que une software, hardware con IA e infraestructura.">
-  <section class="cabecera"><div class="ancho"><h1>Un socio tecnológico, de la idea a la puesta en marcha</h1><p>Braicorp une en un mismo equipo el desarrollo de software, la integración de hardware con IA y la infraestructura que los conecta.</p></div></section>
-  <section class="banda"><div class="ancho dos"><div><h2>Por qué trabajamos así</h2><p class="entrada">Un sistema falla casi siempre en las uniones: entre la cámara y la red, entre el sensor y la plataforma, entre lo que se instaló y lo que la gente necesitaba.</p><p class="entrada">Por eso diseñamos el conjunto. La misma visión de ingeniería cubre el software, los equipos y la instalación.</p></div><div class="marco"><Arte tipo="todo" /></div></div></section>
-  <section class="banda concreto"><div class="ancho"><h2>Nuestro enfoque de ingeniería</h2><dl class="capacidades">
-    <div><dt>Primero el problema</dt><dd>La tecnología se elige después de entender la operación.</dd></div>
-    <div><dt>Diseño integrado</dt><dd>Software, equipos e infraestructura se planifican juntos.</dd></div>
-    <div><dt>Validación temprana</dt><dd>Probamos lo incierto antes de comprometer toda la inversión.</dd></div>
-    <div><dt>Preparado para crecer</dt><dd>Cada entrega deja espacio para nuevas áreas y funciones.</dd></div>
-  </dl></div></section>
-  <section class="banda"><div class="ancho dos"><h2>Respaldo técnico y alianzas</h2><p class="pendiente">Contenido por confirmar: certificaciones, marcas aliadas y equipo.</p></div></section>
+<Base titulo="Nosotros | Braicorp" descripcion="Empresa peruana fundada en 2016 que une software, hardware con IA e infraestructura en un mismo equipo.">
+  <section class="cabecera"><div class="ancho"><h1>Un socio tecnológico, de la idea a la puesta en marcha</h1><p>Braicorp es una empresa peruana de ingeniería fundada en 2016. Unimos en un mismo equipo el desarrollo de software, la integración de hardware con IA y la infraestructura que los conecta, para la industria, las empresas y el sector público.</p><Cifras /></div></section>
+  <section class="banda"><div class="ancho dos"><div><h2>Por qué trabajamos así</h2><p class="entrada">Un sistema suele fallar en las uniones: entre la cámara y la red, entre el sensor y la plataforma, entre lo que se instaló y lo que la gente necesitaba.</p><p class="entrada">Por eso diseñamos el conjunto. La misma visión de ingeniería cubre el software, los equipos y la instalación.</p>
+    <ul class="valores" aria-label="Valores">{['Seguridad', 'Calidad', 'Compromiso', 'Integridad', 'Mejora continua'].map((v) => <li>{v}</li>)}</ul></div>
+    <div class="marco alto"><img class="foto" src="/img/equipo-tablero.webp" alt="Técnico de Braicorp realiza mediciones en un tablero de control" loading="lazy" /></div></div></section>
+  <section class="banda cielo"><div class="ancho"><h2>Nuestra misión</h2><p class="entrada">Brindar soluciones integrales de ingeniería, instalación y mantenimiento de sistemas tecnológicos, con calidad, seguridad y cumplimiento normativo.</p>
+    <dl class="capacidades">
+      <div><dt>Un solo proveedor</dt><dd>De la ingeniería y el suministro hasta la instalación y el mantenimiento.</dd></div>
+      <div><dt>Ingenieros colegiados</dt><dd>Ingenieros electrónicos dirigen el diseño y cada proyecto tiene jefe y supervisor.</dd></div>
+      <div><dt>Informe técnico por servicio</dt><dd>Evidencia, mediciones y recomendaciones en cada intervención.</dd></div>
+      <div><dt>Cobertura nacional</dt><dd>Atendemos Lima y provincias, con personal y logística para cada despliegue.</dd></div>
+    </dl></div></section>
+  <section class="banda"><div class="ancho"><h2>Cómo ejecutamos un proyecto</h2><ol class="metodo">{metodo.map(([t, d, e]) => <li><h3>{t}</h3><p>{d}</p><p>Entregamos: {e}</p></li>)}</ol></div></section>
+  <section class="banda marino"><div class="ancho dos"><div class="marco"><img class="foto" src="/img/equipo-altura.webp" alt="Técnico de Braicorp con arnés instala equipos en altura" loading="lazy" /></div>
+    <div><h2>La seguridad se planifica antes de ingresar a planta</h2><p class="entrada">Dos supervisores SSOMA con certificado de operatividad vigente acompañan el trabajo en campo.</p>
+    <ul class="lista"><li>Plan de trabajo, IPERC, PETS y plan de emergencia</li><li>ATS diario y capacitaciones</li><li>Todo el personal asignado con EMO y SCTR vigentes</li><li>Personal apto para trabajos en altura</li></ul></div></div></section>
+  <section class="banda"><div class="ancho dos"><div><h2>Respaldo técnico</h2><p class="entrada">Instalamos bajo normas ANSI/TIA, NFPA y CNE, y comprobamos el resultado con mediciones.</p></div>
+    <div><h3>Validación Integral</h3><p class="entrada">Es nuestra marca de certificación de cableado de cobre y fibra. Mide con Fluke Networks DSX-8000 y entrega el informe en 24 horas, con el resultado de cada enlace.</p></div></div></section>
   <Cierre />
 </Base>

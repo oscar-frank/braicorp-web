@@ -4,6 +4,8 @@ import Arte from '../components/Arte.astro';
 import Vitrina from '../components/Vitrina.astro';
 import Recorrido from '../components/Recorrido.astro';
 import Cierre from '../components/Cierre.astro';
+import Clientes from '../components/Clientes.astro';
+import Cifras from '../components/Cifras.astro';
 import { pilares } from '../data/pilares';
 ---
 <Base titulo="Braicorp | Ingeniería y desarrollo de ecosistemas tecnológicos" descripcion="Diseñamos, desarrollamos e integramos tecnología: desde plataformas de software e IA hasta la infraestructura física que las hace posibles.">
@@ -31,7 +33,7 @@ import { pilares } from '../data/pilares';
     </div>
   </section>
 
-  <section class="banda petroleo">
+  <section class="banda marino">
     <div class="ancho">
       <h2>Cómo conectamos los puntos</h2>
       <ol class="pasos">
@@ -48,7 +50,19 @@ import { pilares } from '../data/pilares';
     <div class="ancho"><h2>Lo que construimos</h2><Vitrina /></div>
   </section>
 
-  <section class="banda concreto">
+  <section class="banda marino">
+    <div class="ancho">
+      <div class="dos"><div><h2>Ingeniería con experiencia en campo</h2><p class="entrada">Nuestro equipo diseña, instala, configura y mantiene lo que construimos, con supervisión de seguridad en cada servicio.</p><a class="boton linea" href="/nosotros/">Conocer al equipo</a></div>
+      <div class="marco"><img class="foto" src="/img/equipo-configuracion.webp" alt="Equipo de Braicorp configura los puestos de una sala con computadoras" loading="lazy" /></div></div>
+      <Cifras />
+    </div>
+  </section>
+
+  <section class="banda">
+    <div class="ancho"><h2>Empresas e instituciones que confían en nosotros</h2><Clientes /></div>
+  </section>
+
+  <section class="banda cielo">
     <div class="ancho dos">
       <div><h2>Laboratorio Braicorp</h2><p class="entrada">Evaluamos tecnologías emergentes, las validamos rápido y convertimos las que funcionan en soluciones reales.</p><a class="boton oscuro" href="/lab/">Conocer el Lab</a></div>
       <ol class="embudo"><li>Explorar</li><li>Validar</li><li>Convertir</li></ol>

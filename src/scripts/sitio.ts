@@ -42,7 +42,14 @@ document.querySelector<HTMLFormElement>('[data-contacto]')?.addEventListener('su
   e.preventDefault();
   const f = e.currentTarget as HTMLFormElement;
   const estado = f.querySelector('[data-estado]')!;
-  if (!f.dataset.destino) { estado.textContent = 'El formulario aún no está conectado, así que tu mensaje no se ha enviado.'; return; }
+  if (!f.dataset.destino) {
+    // Sin servidor: el visitante envía el mensaje desde su propio correo.
+    const d = new FormData(f); const v = (k: string) => String(d.get(k) ?? '').trim();
+    const cuerpo = `${v('mensaje')}\n\n${v('nombre')}${v('empresa') ? `, ${v('empresa')}` : ''}\n${v('correo')}`;
+    location.href = `mailto:${f.dataset.correo}?cc=${f.dataset.copia}&subject=${encodeURIComponent(`Proyecto: ${v('necesidad')}`)}&body=${encodeURIComponent(cuerpo)}`;
+    estado.textContent = `Falta enviarlo desde tu correo. Si no se abrió, escríbenos a ${f.dataset.correo}.`;
+    return;
+  }
   const boton = f.querySelector('button')!;
   boton.disabled = true; estado.textContent = 'Enviando…';
   try {

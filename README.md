@@ -11,14 +11,13 @@ npm run vista-unica  # todas las páginas en un solo HTML para compartir una vis
 
 ## Dónde se cambia cada cosa
 
-- `src/data/sitio.ts`: correo, teléfono, ubicación, menú y destino del formulario. Lo que vale `null` aparece como «Por confirmar».
-- `src/data/pilares.ts`: los pilares. Añadir uno crea su página, filtro, entrada de menú y opción de contacto.
+- `src/data/sitio.ts`: contactos, dirección, cifras, clientes, menú y destino del formulario.
+- `src/data/pilares.ts`: los pilares y sus servicios. Añadir uno crea su página, filtro, entrada de menú y opción de contacto.
 - `src/data/soluciones.ts`: las tarjetas de la vitrina.
-- `src/components/Logo.astro`: logotipo provisional.
 - `src/components/planta.ts`: ilustración de la planta y sus encuadres.
 - `src/styles/global.css`: colores y estilos.
+- `public/img/`: logotipo, fotos y logos de clientes, tomados de la presentación corporativa 2026.
 
-## Pendiente
+## Formulario
 
-- Logotipo oficial, datos de contacto, alianzas y casos con cliente.
-- Destino del formulario: sin `formulario` en `sitio.ts` no envía mensajes y lo avisa.
+Sin `formulario` en `sitio.ts`, abre el programa de correo del visitante con el mensaje preparado. Con una URL, envía los datos por POST.

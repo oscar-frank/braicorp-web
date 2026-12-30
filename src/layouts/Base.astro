@@ -20,8 +20,8 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
     <meta property="og:description" content={descripcion} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
-    <meta name="theme-color" content="#06363a" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0b1f4d" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
   </head>
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -43,18 +43,17 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
     <main id="contenido"><slot /></main>
     <footer class="pie">
       <div class="ancho pie-rejilla">
-        <div><Logo /><p>{sitio.concepto}.</p></div>
+        <div><Logo claro /><p>{sitio.concepto}.</p></div>
         <div><h2>Soluciones</h2><ul>{pilares.map((p) => <li><a href={`/soluciones/${p.id}/`}>{p.nombre}</a></li>)}</ul></div>
         <div><h2>Empresa</h2><ul><li><a href="/proyectos/">Proyectos</a></li><li><a href="/lab/">Lab</a></li><li><a href="/nosotros/">Nosotros</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
         <div><h2>Contacto</h2>
           <ul>
-            <li>{sitio.correo ? <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a> : 'Correo: por confirmar'}</li>
-            <li>{sitio.telefono ? <a href={`tel:${sitio.telefono.replace(/\s/g, '')}`}>{sitio.telefono}</a> : 'Teléfono: por confirmar'}</li>
-            <li>{sitio.ubicacion ?? 'Ubicaciones: por confirmar'}</li>
+            {sitio.contactos.map((c) => <><li><a href={`mailto:${c.correo}`}>{c.correo}</a></li><li><a href={`tel:${c.telefono.replace(/\s/g, '')}`}>{c.telefono}</a></li></>)}
+            <li>{sitio.direccion}</li>
           </ul>
         </div>
       </div>
-      <p class="ancho legal">© {new Date().getFullYear()} {sitio.nombre}</p>
+      <p class="ancho legal">© {new Date().getFullYear()} {sitio.razonSocial} RUC {sitio.ruc}</p>
     </footer>
     <script>import '../scripts/sitio';</script>
   </body>

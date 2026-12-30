@@ -1,0 +1,5 @@
+---
+import { clientes } from '../data/sitio';
+---
+<ul class="clientes">{clientes.logos.map(([f, n]) => <li><img src={`/img/clientes/${f}.webp`} alt={n} loading="lazy" /></li>)}</ul>
+<ul class="nombres">{clientes.nombres.map((n) => <li>{n}</li>)}</ul>

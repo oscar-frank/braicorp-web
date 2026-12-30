@@ -3,14 +3,21 @@ import Base from '../../layouts/Base.astro';
 import Arte from '../../components/Arte.astro';
 import Cierre from '../../components/Cierre.astro';
 import { pilares } from '../../data/pilares';
+const modalidades = [
+  ['Proyecto llave en mano', 'Ingeniería, suministro, instalación, pruebas y entrega con documentación.'],
+  ['Mantenimiento por contrato', 'Visitas programadas, informe por servicio y plan anual.'],
+  ['Soporte por horas', 'Una bolsa de horas para atenciones, configuraciones y correctivos puntuales.'],
+  ['Soporte 8x5 o 24x7', 'En horario laboral o permanente para operaciones críticas, con tiempos de respuesta acordados.'],
+];
 ---
 <Base titulo="Soluciones | Braicorp" descripcion="Software y plataformas, hardware con IA e infraestructura y comunicaciones, integrados por un mismo equipo.">
   <section class="cabecera"><div class="ancho"><h1>Software, hardware e infraestructura que trabajan juntos</h1><p>Puedes empezar por una sola capacidad o combinarlas en un mismo sistema.</p></div></section>
   {pilares.map((p) => (
     <section class="banda fila"><div class="ancho dos">
       <div class="marco"><Arte tipo={p.arte} /></div>
-      <div><h2>{p.nombre}</h2><p class="entrada">{p.intro}</p><ul class="lista">{p.capacidades.map(([t]) => <li>{t}</li>)}</ul><a class="boton oscuro" href={`/soluciones/${p.id}/`} aria-label={`Ver ${p.nombre}`}>Ver detalle</a></div>
+      <div><h2>{p.nombre}</h2><p class="entrada">{p.intro}</p><ul class="lista">{(p.grupos.length > 1 ? p.grupos.map((g) => g.titulo) : p.grupos[0].items.map(([t]) => t)).map((t) => <li>{t}</li>)}</ul><a class="boton oscuro" href={`/soluciones/${p.id}/`} aria-label={`Ver ${p.nombre}`}>Ver detalle</a></div>
     </div></section>
   ))}
+  <section class="banda cielo"><div class="ancho"><h2>Elige cómo trabajar con nosotros</h2><dl class="capacidades">{modalidades.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div></section>
   <Cierre />
 </Base>

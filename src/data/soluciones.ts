@@ -1,7 +1,6 @@
-import type { PilarId } from './pilares';
 
 export interface Solucion {
-  id: string; pilar: PilarId; arte: string; nombre: string; resumen: string;
+  id: string; pilar: string; arte: string; nombre: string; resumen: string;
   /** Recorrido del dato: qué se capta, qué hace el sistema y qué se decide. */
   campo: string; sistema: string; decision: string;
 }
