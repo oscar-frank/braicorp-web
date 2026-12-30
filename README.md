@@ -17,7 +17,7 @@ npm run vista-unica  # todas las páginas en un solo HTML para compartir una vis
 
 - `src/data/sitio.ts`: contactos, dirección, cifras, clientes y menú.
 - `src/data/pilares.ts`: los pilares y sus servicios. Añadir uno crea su página, filtro, entrada de menú y opción de contacto.
-- `src/data/soluciones.ts`: las tarjetas de la vitrina.
+- `src/data/soluciones.ts`: las soluciones del inicio y de Proyectos.
 - `src/components/planta.ts`: ilustración de la planta y sus encuadres.
 - `src/styles/global.css`: colores y estilos.
 - `public/img/`: logotipo, fotos y logos de clientes, tomados de la presentación corporativa 2026.
