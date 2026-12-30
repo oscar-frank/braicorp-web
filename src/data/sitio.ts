@@ -8,7 +8,7 @@ export const sitio = {
   cobertura: 'Proyectos en todo el Perú',
   /** El primero de la lista recibe los mensajes del formulario; los demás van en copia. */
   contactos: [
-    { nombre: 'Fiorella Rochabrum Sánchez', cargo: 'Ejecutivo de Desarrollo de Negocios', telefono: '+51 962 575 636', correo: 'fiorella.rochabrum@braicorp.com' },
+    { nombre: 'Fiorella Rochabrum Sánchez', cargo: 'Ejecutivo de Desarrollo de Negocios', telefono: '+51 940 816 736', correo: 'fiorella.rochabrum@braicorp.com' },
     { nombre: 'Oscar Frank Rodríguez Bravo', cargo: 'Gerente General', telefono: '+51 993 738 697', correo: 'frodriguez@braicorp.com' },
   ],
 };
