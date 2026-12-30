@@ -23,6 +23,12 @@ npm run vista-unica  # todas las páginas en un solo HTML para compartir una vis
 - `src/styles/global.css`: colores y estilos.
 - `public/img/`: logotipo, fotos y logos de clientes, tomados de la presentación corporativa 2026.
 
+## Enlace para compartir (GitHub Pages)
+
+Cada cambio en `main` actualiza https://oscar-frank.github.io/braicorp-web/ mediante `.github/workflows/pages.yml`. Requiere elegir **GitHub Actions** en Settings, Pages, Source.
+
+Esa versión es para recibir comentarios: no aparece en buscadores y su formulario avisa de que no envía.
+
 ## Formulario de contacto
 
 `src/pages/api/contacto.ts` envía cada mensaje por SMTP al primer contacto de `src/data/sitio.ts`, con copia a los demás. Al responder, el correo va al visitante.
