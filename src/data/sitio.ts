@@ -11,8 +11,6 @@ export const sitio = {
     { nombre: 'Fiorella Rochabrum Sánchez', cargo: 'Ejecutivo de Desarrollo de Negocios', telefono: '+51 962 575 636', correo: 'fiorella.rochabrum@braicorp.com' },
     { nombre: 'Oscar Frank Rodríguez Bravo', cargo: 'Gerente General', telefono: '+51 993 738 697', correo: 'frodriguez@braicorp.com' },
   ],
-  /** URL que recibe el formulario por POST (JSON). Con null se abre el programa de correo del visitante. */
-  formulario: null as string | null,
 };
 
 export const cifras = [

@@ -1,12 +1,13 @@
 // Reúne todas las páginas de dist/ en un solo HTML navegable (vista-unica/index.html) para compartir una vista previa.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildSync } from 'esbuild';
 
-const rutas = readdirSync('dist', { recursive: true }).map(String).filter((f) => f.endsWith('index.html')).map((f) => f.replace(/index\.html$/, ''));
+const dist = existsSync('dist/client') ? 'dist/client' : 'dist';
+const rutas = readdirSync(dist, { recursive: true }).map(String).filter((f) => f.endsWith('index.html')).map((f) => f.replace(/index\.html$/, ''));
 rutas.sort((a, b) => a.length - b.length);
 const ancla = (r) => r.replace(/\/$/, '').replaceAll('/', '-') || 'inicio';
-const html = (r) => readFileSync(join('dist', r, 'index.html'), 'utf8');
+const html = (r) => readFileSync(join(dist, r, 'index.html'), 'utf8');
 const inicio = html('');
 const enlaces = (t) => rutas.reduce((s, r) => s.replaceAll(new RegExp(`href="/${r}(#[^"]*)?"`, 'g'), `href="#${ancla(r)}"`), t);
 const titulo = (t) => t.match(/<title>(.*?)<\/title>/)[1];
@@ -33,7 +34,7 @@ scrollTo(0,0)};
 addEventListener('hashchange',ir);ir();
 }</script></body></html>`;
 const tipo = { png: 'image/png', webp: 'image/webp' };
-const final = salida.replace(/src="\/(img\/[^"]+\.(png|webp))"/g, (_, r, e) => `src="data:${tipo[e]};base64,${readFileSync(join('public', r)).toString('base64')}"`);
+const final = salida.replace('data-contacto ', 'data-contacto="vista" ').replace(/src="\/(img\/[^"]+\.(png|webp))"/g, (_, r, e) => `src="data:${tipo[e]};base64,${readFileSync(join('public', r)).toString('base64')}"`);
 mkdirSync('vista-unica', { recursive: true });
 writeFileSync('vista-unica/index.html', final);
 console.log(`vista-unica/index.html: ${rutas.length} páginas, ${(final.length / 1024).toFixed(0)} KB`);

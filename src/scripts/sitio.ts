@@ -42,20 +42,15 @@ document.querySelector<HTMLFormElement>('[data-contacto]')?.addEventListener('su
   e.preventDefault();
   const f = e.currentTarget as HTMLFormElement;
   const estado = f.querySelector('[data-estado]')!;
-  if (!f.dataset.destino) {
-    // Sin servidor: el visitante envía el mensaje desde su propio correo.
-    const d = new FormData(f); const v = (k: string) => String(d.get(k) ?? '').trim();
-    const cuerpo = `${v('mensaje')}\n\n${v('nombre')}${v('empresa') ? `, ${v('empresa')}` : ''}\n${v('correo')}`;
-    location.href = `mailto:${f.dataset.correo}?cc=${f.dataset.copia}&subject=${encodeURIComponent(`Proyecto: ${v('necesidad')}`)}&body=${encodeURIComponent(cuerpo)}`;
-    estado.textContent = `Falta enviarlo desde tu correo. Si no se abrió, escríbenos a ${f.dataset.correo}.`;
-    return;
-  }
+  if (f.dataset.contacto === 'vista') { estado.textContent = 'Esta es una vista previa: el mensaje no se ha enviado.'; return; }
   const boton = f.querySelector('button')!;
   boton.disabled = true; estado.textContent = 'Enviando…';
+  let error = '';
   try {
-    const r = await fetch(f.dataset.destino, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
-    if (!r.ok) throw new Error(String(r.status));
-    f.reset(); estado.textContent = 'Mensaje enviado. Gracias por escribirnos.';
-  } catch { estado.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.'; }
+    const r = await fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+    if (!r.ok) error = (await r.json().catch(() => ({}))).error || 'No se pudo enviar el mensaje.';
+  } catch { error = 'No hay conexión con la web.'; }
+  if (error) estado.textContent = `${error} También puedes escribirnos a ${f.dataset.correo}.`;
+  else { f.reset(); estado.textContent = 'Mensaje enviado. Gracias por escribirnos.'; }
   boton.disabled = false;
 });
