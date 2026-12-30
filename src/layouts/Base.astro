@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import { menu, sitio } from '../data/sitio';
+import { pilares } from '../data/pilares';
+import Logo from '../components/Logo.astro';
+interface Props { titulo: string; descripcion: string }
+const { titulo, descripcion } = Astro.props;
+const ruta = Astro.url.pathname;
+const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 'page' : undefined;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta name="theme-color" content="#0b1f4d" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="barra">
+      <a class="marca" href="/" aria-label="Braicorp, inicio"><Logo /></a>
+      <button class="abrir" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+          {menu.map((m) => (
+            <li class:list={{ grupo: m.pilares }}>
+              <a href={m.href} aria-current={activo(m.href)}>{m.texto}</a>
+              {m.pilares && <ul>{pilares.map((p) => <li><a href={`/soluciones/${p.id}/`}>{p.nombre}</a></li>)}</ul>}
+            </li>
+          ))}
+        </ul>
+        <a class="boton" href="/contacto/" aria-current={activo('/contacto/')}>Contacto</a>
+      </nav>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="pie">
+      <div class="ancho pie-rejilla">
+        <div><Logo claro /><p>{sitio.concepto}.</p></div>
+        <div><h2>Soluciones</h2><ul>{pilares.map((p) => <li><a href={`/soluciones/${p.id}/`}>{p.nombre}</a></li>)}</ul></div>
+        <div><h2>Empresa</h2><ul><li><a href="/proyectos/">Proyectos</a></li><li><a href="/lab/">Lab</a></li><li><a href="/nosotros/">Nosotros</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
+        <div><h2>Contacto</h2>
+          <ul>
+            {sitio.contactos.map((c) => <><li><a href={`mailto:${c.correo}`}>{c.correo}</a></li><li><a href={`tel:${c.telefono.replace(/\s/g, '')}`}>{c.telefono}</a></li></>)}
+            <li>{sitio.direccion}</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ancho legal">© {new Date().getFullYear()} {sitio.razonSocial} RUC {sitio.ruc}</p>
+    </footer>
+    <script>import '../scripts/sitio';</script>
+  </body>
+</html>

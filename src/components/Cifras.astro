@@ -1,0 +1,4 @@
+---
+import { cifras } from '../data/sitio';
+---
+<dl class="cifras">{cifras.map(([n, t]) => <div><dt>{t}</dt><dd>{n}</dd></div>)}</dl>

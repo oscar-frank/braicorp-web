@@ -1,0 +1,5 @@
+---
+interface Props { claro?: boolean }
+const { claro = false } = Astro.props;
+---
+<span class="logo"><img src={claro ? '/img/logo-blanco.png' : '/img/logo-marino.png'} alt="" width="192" height="189" />BRAICORP</span>
