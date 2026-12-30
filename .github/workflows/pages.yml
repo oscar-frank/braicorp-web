@@ -1,8 +1,7 @@
 name: GitHub Pages
 
+# La web se publica en Vercel. Esto queda como alternativa y solo se ejecuta a mano (ver docs/publicacion.md).
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

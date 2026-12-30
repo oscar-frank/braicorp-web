@@ -2,7 +2,7 @@
 
 Todas las páginas en computadora y en celular, al 30 de diciembre de 2026.
 
-Versiones anteriores: [con las skills de Emil Kowalski](https://github.com/oscar-frank/braicorp-web/blob/bfb510b/docs/capturas.md) y [con Taste Skill](https://github.com/oscar-frank/braicorp-web/blob/8f5f875/docs/capturas.md).
+Para ver las anteriores, entra en [Versiones](versiones.md).
 
 [Inicio](#inicio) · [Soluciones](#soluciones) · [Software y plataformas](#software-y-plataformas) · [Hardware + IA](#hardware--ia) · [Infraestructura y comunicaciones](#infraestructura-y-comunicaciones) · [Ficha de una solución](#ficha-de-una-solución) · [Proyectos](#proyectos) · [Lab](#lab) · [Nosotros](#nosotros) · [Contacto](#contacto)
 
