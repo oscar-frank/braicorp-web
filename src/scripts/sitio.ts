@@ -18,6 +18,25 @@ document.querySelectorAll('[data-vitrina]').forEach((v) => {
   }));
 });
 
+// Planta: cada pilar enfoca su parte de la misma escena
+document.querySelectorAll<HTMLElement>('[data-planta]').forEach((g) => {
+  const botones = g.querySelectorAll<HTMLButtonElement>('[data-ver]');
+  botones.forEach((b) => b.addEventListener('click', () => {
+    g.dataset.vista = b.dataset.ver;
+    botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  }));
+});
+
+// Pantalla de ejemplo: el botón cambia un dato y permite volver
+document.querySelectorAll('[data-ejemplo]').forEach((e) => {
+  const boton = e.querySelector<HTMLButtonElement>('[data-accion]')!, dato = e.querySelector<HTMLElement>('[data-cambia]')!;
+  boton.addEventListener('click', () => {
+    const hecho = dato.classList.toggle('hecho');
+    dato.textContent = (hecho ? dato.dataset.despues : dato.dataset.antes)!;
+    boton.textContent = hecho ? 'Reiniciar ejemplo' : boton.dataset.accion!;
+  });
+});
+
 // Pestañas
 document.querySelectorAll('[data-pestanas]').forEach((g) => {
   const tabs = [...g.querySelectorAll<HTMLButtonElement>('[role=tab]')];
@@ -28,8 +47,8 @@ document.querySelectorAll('[data-pestanas]').forEach((g) => {
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => ver(t));
     t.addEventListener('keydown', (e) => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { const s = tabs[(i + d + tabs.length) % tabs.length]; ver(s); s.focus(); }
+      const d = ['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 0;
+      if (d) { e.preventDefault(); const s = tabs[(i + d + tabs.length) % tabs.length]; ver(s); s.focus(); }
     });
   });
 });

@@ -6,7 +6,8 @@ import Recorrido from '../components/Recorrido.astro';
 import Cierre from '../components/Cierre.astro';
 import Clientes from '../components/Clientes.astro';
 import Cifras from '../components/Cifras.astro';
-import { pilares } from '../data/pilares';
+import Planta from '../components/Planta.astro';
+import Embudo from '../components/Embudo.astro';
 ---
 <Base titulo="Braicorp | Ingeniería y desarrollo de ecosistemas tecnológicos" descripcion="Diseñamos, desarrollamos e integramos tecnología: desde plataformas de software e IA hasta la infraestructura física que las hace posibles.">
   <section class="portada">
@@ -25,37 +26,31 @@ import { pilares } from '../data/pilares';
   </section>
 
   <section class="banda">
-    <div class="ancho">
-      <h2>Tres mundos tecnológicos, un mismo equipo</h2>
-      <ul class="pilares">
-        {pilares.map((p) => <li><a href={`/soluciones/${p.id}/`}><Arte tipo={p.arte} /><h3>{p.nombre}</h3><p>{p.resumen}</p><span class="mas">Ver soluciones</span></a></li>)}
-      </ul>
-    </div>
+    <div class="ancho"><h2>Tres mundos tecnológicos, un mismo equipo</h2><Planta /></div>
   </section>
 
   <section class="banda marino">
-    <div class="ancho">
+    <div class="ancho"><h2>De lo que pasa en campo a la decisión en pantalla</h2><Recorrido /></div>
+  </section>
+
+  <section class="banda">
+    <div class="ancho"><Vitrina titulo="Lo que construimos" /></div>
+  </section>
+
+  <section class="banda cielo">
+    <div class="ancho metodo-inicio">
       <h2>Cómo conectamos los puntos</h2>
       <ol class="pasos">
         <li><h3>Entendemos el reto</h3><p>Vemos la operación, hablamos con quienes la usan y definimos qué debe cambiar.</p></li>
         <li><h3>Diseñamos el sistema</h3><p>Decidimos qué resuelve el software, qué resuelve el hardware y cómo se comunican.</p></li>
         <li><h3>Implementamos y escalamos</h3><p>Lo ponemos en marcha en el sitio y lo dejamos listo para sumar áreas y funciones.</p></li>
       </ol>
-      <h2 class="segundo">De lo que pasa en campo a la decisión en pantalla</h2>
-      <Recorrido />
     </div>
   </section>
 
-  <section class="banda">
-    <div class="ancho"><h2>Lo que construimos</h2><Vitrina /></div>
-  </section>
-
-  <section class="banda marino">
-    <div class="ancho">
-      <div class="dos"><div><h2>Ingeniería con experiencia en campo</h2><p class="entrada">Nuestro equipo diseña, instala, configura y mantiene lo que construimos, con supervisión de seguridad en cada servicio.</p><a class="boton linea" href="/nosotros/">Conocer al equipo</a></div>
-      <div class="marco"><img class="foto" src="/img/equipo-configuracion.webp" alt="Equipo de Braicorp configura los puestos de una sala con computadoras" loading="lazy" /></div></div>
-      <Cifras />
-    </div>
+  <section class="experiencia">
+    <img src="/img/equipo-configuracion.webp" width="1400" height="1054" alt="Equipo de Braicorp configura los puestos de una sala con computadoras" loading="lazy" />
+    <div><h2>Ingeniería con experiencia en campo</h2><Cifras /><a class="boton linea" href="/nosotros/">Conocer al equipo</a></div>
   </section>
 
   <section class="banda">
@@ -65,7 +60,7 @@ import { pilares } from '../data/pilares';
   <section class="banda cielo">
     <div class="ancho dos">
       <div><h2>Laboratorio Braicorp</h2><p class="entrada">Evaluamos tecnologías emergentes, las validamos rápido y convertimos las que funcionan en soluciones reales.</p><a class="boton oscuro" href="/lab/">Conocer el Lab</a></div>
-      <ol class="embudo"><li>Explorar</li><li>Validar</li><li>Convertir</li></ol>
+      <Embudo />
     </div>
   </section>
   <Cierre />

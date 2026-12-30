@@ -1,0 +1,18 @@
+---
+import Arte from './Arte.astro';
+import { pilares } from '../data/pilares';
+/** Lo que el software lee de cada zona de la misma planta. Datos de ejemplo. */
+const lecturas = [['Zona de carga', 'Falta casco', 'alerta'], ['Ingreso principal', 'Acceso habilitado', ''], ['Sala de reuniones', 'En uso', ''], ['Gabinetes de red', 'En línea', '']];
+---
+<div class="planta" data-planta data-vista="software">
+  <div class="plano">
+    <div class="lente"><Arte alt="La misma planta vista desde el pilar elegido: su software, sus equipos con IA o su infraestructura" /></div>
+    <div class="tablero"><p>Estado de la planta</p><dl>{lecturas.map(([a, b, e]) => <div class={e}><dt>{a}</dt><dd>{b}</dd></div>)}</dl><small>Datos de ejemplo</small></div>
+  </div>
+  <ul>
+    {pilares.map((p, i) => <li>
+      <h3><button type="button" data-ver={p.id} aria-pressed={i === 0 ? 'true' : 'false'}>{p.nombre}</button></h3>
+      <p>{p.resumen}</p><a class="mas" href={`/soluciones/${p.id}/`} aria-label={`Ver soluciones de ${p.nombre}`}>Ver soluciones</a>
+    </li>)}
+  </ul>
+</div>

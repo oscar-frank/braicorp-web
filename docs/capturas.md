@@ -2,6 +2,8 @@
 
 Todas las páginas en computadora y en celular, al 30 de diciembre de 2026.
 
+La versión anterior, hecha con las skills de Emil Kowalski, queda guardada en el [commit bfb510b](https://github.com/oscar-frank/braicorp-web/tree/bfb510b) y sus [capturas](https://github.com/oscar-frank/braicorp-web/blob/bfb510b/docs/capturas.md).
+
 [Inicio](#inicio) · [Soluciones](#soluciones) · [Software y plataformas](#software-y-plataformas) · [Hardware + IA](#hardware--ia) · [Infraestructura y comunicaciones](#infraestructura-y-comunicaciones) · [Proyectos](#proyectos) · [Lab](#lab) · [Nosotros](#nosotros) · [Contacto](#contacto)
 
 ## Inicio

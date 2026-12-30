@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Arte from '../../components/Arte.astro';
+import Recorrido from '../../components/Recorrido.astro';
 import Cierre from '../../components/Cierre.astro';
 import { pilares } from '../../data/pilares';
 import { soluciones } from '../../data/soluciones';
@@ -15,8 +16,8 @@ const propias = soluciones.filter((s) => s.pilar === p.id);
       ? <div class="grupo-servicios"><div><h3>{g.titulo}</h3>{g.nota && <p>Marcas con las que trabajamos: {g.nota}</p>}</div><dl>{g.items.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div>
       : <dl class="capacidades">{g.items.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>)}
   </div></section>
-  <section class="banda cielo"><div class="ancho"><h2>Cómo se aplica</h2>
-    <ul class="aplicaciones">{propias.map((s) => <li><Arte tipo={s.arte} /><div><h3>{s.nombre}</h3><dl><dt>En campo</dt><dd>{s.campo}</dd><dt>En el sistema</dt><dd>{s.sistema}</dd><dt>En la decisión</dt><dd>{s.decision}</dd></dl></div></li>)}</ul>
+  <section class:list={['banda', p.id === 'hardware-ia' ? 'marino' : 'cielo']}><div class="ancho"><h2>Cómo se aplica</h2>
+    {p.id === 'hardware-ia' ? <Recorrido id="pilar" /> : <ul class="aplicaciones">{propias.map((s) => <li><Arte tipo={s.arte} /><div><h3>{s.nombre}</h3><dl><dt>En campo</dt><dd>{s.campo}</dd><dt>En el sistema</dt><dd>{s.sistema}</dd><dt>En la decisión</dt><dd>{s.decision}</dd></dl></div></li>)}</ul>}
   </div></section>
   <Cierre />
 </Base>

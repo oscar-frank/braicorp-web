@@ -13,12 +13,7 @@ export const sitio = {
   ],
 };
 
-export const cifras = [
-  ['2016', 'año de fundación'],
-  ['300+', 'proyectos y servicios'],
-  ['20+', 'clientes públicos y privados'],
-  ['5,600+', 'puntos de red certificados'],
-];
+export const cifras = { desde: '2016', proyectos: '300', clientes: '20', puntos: '5,600' };
 
 export const clientes = {
   /** Archivo en public/img/clientes, nombre, ancho y alto. */
